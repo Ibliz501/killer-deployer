@@ -1,0 +1,1 @@
+VERCEL_TOKEN=isi_token_anda_di_server_saja

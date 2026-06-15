@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Deploy UI</title></head>
+<body>
+<h2>Uploader</h2>
+<input id="project" placeholder="Nama project"><br><br>
+<input type="file" id="file"><br><br>
+<button onclick="deploy()">Deploy</button>
+<pre id="log"></pre>
+<script>
+async function deploy(){
+ const f=document.getElementById('file').files[0];
+ const project=document.getElementById('project').value;
+ if(!f||!project) return alert('Lengkapi data');
+ const html=await f.text();
+ const r=await fetch('/deploy',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({project,html})
+ });
+ document.getElementById('log').textContent =
+   JSON.stringify(await r.json(),null,2);
+}
+</script>
+</body>
+</html>
